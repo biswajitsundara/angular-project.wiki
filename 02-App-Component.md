@@ -32,3 +32,4 @@ Here we can notice few things
 * style url is the path to the css file
 * Please note we can write inline html or css codes also but having external files is the best practice
 * Now all the custom component selectors will be added to the `app.component.html` file
+* The `index.html` is the file that loads first and it has the app component selector `<app-root></app-root>`
