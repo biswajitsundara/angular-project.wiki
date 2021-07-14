@@ -40,3 +40,8 @@ export class LoginComponent implements OnInit {
    &lt;app-login&gt;   &lt;/app-login&gt;
   &lt;/body&gt;
 </pre>
+
+## How it works
+* During run time, the app.component.html is loaded first
+* It has the selector for login component, so through the selector the login component typescript file will be called
+* The component typescript file will then map to the html file and that will render on the UI
