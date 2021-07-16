@@ -79,3 +79,33 @@ The NgIf directive is used when you want to display or remove an element based o
     &lt;/tr&gt;
  &lt;/table&gt;
 </pre>
+
+## ngSwitch
+This is similar to the switch case we use in Java/Typescript, the only difference is here we will manipulate on HTML elements.
+* The ngSwitch adds or removes elements from the DOM based on the expression
+* For example lets say we have a variable `day` in the component class file.
+* Based on the value of day we can add corresponding element to the DOM
+* If the value of `day` changes during run time then the earlier element will be removed and the new element will be added.
+
+<b>Component Class file</b>
+
+<pre>
+export class OfferComponent implements OnInit {
+
+  public day:string;
+  constructor() { 
+    this.day = 'sunday';
+  }
+}
+</pre>
+
+<b>HTML File</b>
+
+<pre>
+&lt;div [ngSwitch]="day"&gt;
+&lt;h1 *ngSwitchCase="'sunday'"&gt;Sunday offers are here&lt;/h1&gt;
+&lt;h1 *ngSwitchCase="'monday'"&gt;Monday can be exciting with our offer&lt;/h1&gt;
+&lt;h1 *ngSwitchCase="'tuesday'"&gt;Tuesday offers are just for you&lt;/h1&gt;
+&lt;h1 *ngSwitchDefault&gt;Pick a day to get offers&lt;/h1&gt;
+&lt;/div&gt;
+</pre>
