@@ -109,3 +109,6 @@ export class OfferComponent implements OnInit {
 &lt;h1 *ngSwitchDefault&gt;Pick a day to get offers&lt;/h1&gt;
 &lt;/div&gt;
 </pre>
+
+<b>OutPut</b>
+Sunday offers are here
