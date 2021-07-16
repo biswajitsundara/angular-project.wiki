@@ -111,4 +111,4 @@ export class OfferComponent implements OnInit {
 </pre>
 
 <b>OutPut</b>
-Sunday offers are here
+<br>Sunday offers are here
