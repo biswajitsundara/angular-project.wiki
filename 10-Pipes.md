@@ -59,3 +59,67 @@ export class AgePipe implements PipeTransform {
     &lt;/tr&gt;
 &lt;/table&gt;
 </pre>
+
+## Parameterized Pipe (Filter)
+* Lets say we have a table where we are displaying the data. 
+* Now we can have an input box where we can type the name
+* Then based on the name it will filter the rows in the table.
+
+<br><b>Component Class</b>
+<pre>
+export class StudentComponent implements OnInit {
+  public searchName='';   //This varaible will be used as two way data binding
+  public students: any;  //In the constructor return the data array
+}
+</pre>
+
+<b>HTML File </b>
+<pre>
+&lt;div&gt;
+&lt;input type="text" name="search"  [(ngModel)] = "searchName"&gt; 
+&lt;p&gt;{{searchName}}&lt;/p&gt;
+&lt;/div&gt;
+&lt;table&gt;
+    &lt;tr *ngIf = 'students.length &gt; 0'&gt;
+      &lt;th&gt;name&lt;/th&gt;
+      &lt;th&gt;class&lt;/th&gt;
+      &lt;th&gt;dob&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr *ngFor = "let student of ( students | filter : searchName ) "&gt;
+      &lt;td&gt;{{student.name}}&lt;/td&gt;
+      &lt;td&gt;{{student.class}}&lt;/td&gt;
+      &lt;td&gt;{{student.dob}}&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+
+<b>The Pipe</b>
+<pre>
+@Pipe({
+  name: 'filter'
+})
+export class FilterPipe implements PipeTransform {
+
+  transform(value: Array<any>, sName:string): any {
+
+    if(sName == ''){
+      return value;
+    }
+    let studentArray: any[] = [];
+
+    for(let i=0;i&lt;value.length;i++){
+      let student = value[i];
+
+      if(student.name.startsWith(sName)){
+        studentArray.push(student);
+      }
+    }
+
+    if(studentArray.length > 0){
+      return studentArray;
+    }
+    
+      return value;
+  }
+}
+</pre>
