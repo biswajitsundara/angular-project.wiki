@@ -80,6 +80,13 @@ The NgIf directive is used when you want to display or remove an element based o
  &lt;/table&gt;
 </pre>
 
+## Basic *ngIf Example
+<pre>
+&lt;button (click)="myFunc()"&gt;OK&lt;/button&gt;
+&lt;p *ngIf=display&gt;This is demo text&lt;/p&gt; 	
+</pre>
+Once the button is clicked, we can set the `display` value to true or false. If it is true then the text will appear.
+ 
 ## ngSwitch
 This is similar to the switch case we use in Java/Typescript, the only difference is here we will manipulate on HTML elements.
 * The ngSwitch adds or removes elements from the DOM based on the expression
